@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 
-<title>FASE 4 - A Última Chave</title>
+<title>FASE 4 - Quem sou eu?</title>
 
 <style>
 
@@ -13,32 +13,36 @@ body{
     background:#000;
     color:white;
     font-family:Consolas, monospace;
-    height:100vh;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
 }
 
 .caixa{
+    width:700px;
     text-align:center;
-    width:650px;
+}
+
+.nome{
+    border:1px solid #555;
+    padding:15px;
+    margin:15px;
+    background:#111;
 }
 
 .codigo{
-    background:#111;
-    border:1px solid #555;
-    padding:20px;
-    margin:30px;
-    word-break:break-all;
     color:#00ff66;
+    word-break:break-all;
+    font-size:14px;
 }
 
 input{
     padding:12px;
     width:300px;
     background:#111;
-    color:white;
     border:1px solid white;
+    color:white;
     text-align:center;
     font-size:18px;
 }
@@ -64,8 +68,7 @@ button:hover{
 
 </style>
 
-
-<!-- O último nome abre a porta. -->
+<!-- A resposta está entre os nomes. -->
 
 </head>
 
@@ -78,33 +81,65 @@ button:hover{
 
 <h1>FASE 4</h1>
 
+<p>
+Vários nomes. Apenas um abre o caminho.
+</p>
 
 <p>
-Você chegou até aqui.
+Resolva as pistas para descobrir quem sou eu.
 </p>
 
 
-<p>
-Decifre o código.
-</p>
+<div class="nome">
 
+<h2>NOÉ</h2>
 
 <div class="codigo">
+TGVtYnJlLWRlLWNhbWluaG8=
+</div>
 
-COLOQUE_AQUI_SEU_LINK_CRIPTOGRAFADO
+</div>
+
+
+
+<div class="nome">
+
+<h2>DAVID</h2>
+
+<div class="codigo">
+QSBjaGF2ZSBlc3RhIGxvbmdlLg==
+</div>
+
+</div>
+
+
+
+<div class="nome">
+
+<h2>ABEL</h2>
+
+<div class="codigo">
+T3Mgbm9tZXMgcG9kZW0gc2VyIGVzY29saGlkb3Mu
+</div>
+
+</div>
+
+
+
+<div class="nome">
+
+<h2>LUCAS</h2>
+
+<div class="codigo">
+TmFkYSBmb2kgZW50cmVndWUu
+</div>
 
 </div>
 
 
 <p>
-O vídeo pergunta:
-
+Digite o nome correto:
 </p>
-
-
-<h3>
-Qual é o meu nome no canal caótico?
-</h3>
 
 
 <input id="resposta" placeholder="Nome">
@@ -130,7 +165,6 @@ CONFIRMAR
 
 function verificar(){
 
-
 let resposta =
 document.getElementById("resposta")
 .value
@@ -138,42 +172,36 @@ document.getElementById("resposta")
 .trim();
 
 
-
-if(resposta=="SEU_NOME_AQUI"){
-
+if(resposta=="abel"){
 
 document.getElementById("mensagem").innerHTML=
 `
 ...
 Verificando identidade...
 
-✓ Resposta correta.
+✓ Nome correto.
 
 Abrindo recompensa...
 `;
 
 
-
 setTimeout(function(){
 
-window.location.href=
-"LINK_DO_SEU_VIDEO_NO_YOUTUBE";
+window.location.href="https://youtu.be/5Yctqtepo2A";
 
 },3000);
-
 
 
 }else{
 
 
 document.getElementById("mensagem").innerHTML=
-"Acesso negado.";
+"Nome incorreto.";
 
 }
 
 
 }
-
 
 </script>
 
