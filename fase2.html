@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Não é o resultado. É quem fez.</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Consolas, monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caixa {
+    text-align: center;
+    width: 600px;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+.equacao {
+    font-size: 35px;
+    margin: 40px;
+}
+
+input {
+    padding: 12px;
+    width: 300px;
+    background: #111;
+    border: 1px solid white;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 40px;
+    background: black;
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+#mensagem {
+    margin-top: 20px;
+    color: #00ff66;
+}
+</style>
+
+<!-- A resposta não está no cálculo. -->
+</head>
+
+<body>
+
+<div class="caixa">
+
+<h1>FASE 2</h1>
+
+<p>Resolva o enigma:</p>
+
+<div class="equacao">
+    a² + b² = c²
+</div>
+
+<p>
+Não procure o resultado.<br>
+Procure quem criou.
+</p>
+
+<input id="resposta" placeholder="Digite a chave">
+
+<br>
+
+<button onclick="verificar()">CONFIRMAR</button>
+
+<div id="mensagem"></div>
+
+</div>
+
+
+<script>
+
+function verificar(){
+
+let resposta = document
+.getElementById("resposta")
+.value
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.trim();
+
+
+if(resposta == "pitagoras"){
+
+document.getElementById("mensagem").innerHTML =
+`...
+Analisando resposta...
+
+✓ Chave correta.
+
+Indo para a Fase 3...`;
+
+setTimeout(function(){
+
+window.location.href="fase3.html";
+
+},3000);
+
+
+}else{
+
+document.getElementById("mensagem").innerHTML =
+"Resposta incorreta.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
