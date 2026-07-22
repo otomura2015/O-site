@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+
+<title>FASE 4 - A Última Chave</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Consolas, monospace;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.caixa{
+    text-align:center;
+    width:650px;
+}
+
+.codigo{
+    background:#111;
+    border:1px solid #555;
+    padding:20px;
+    margin:30px;
+    word-break:break-all;
+    color:#00ff66;
+}
+
+input{
+    padding:12px;
+    width:300px;
+    background:#111;
+    color:white;
+    border:1px solid white;
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 40px;
+    background:black;
+    color:white;
+    border:1px solid white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+#mensagem{
+    margin-top:20px;
+    color:#00ff66;
+}
+
+</style>
+
+
+<!-- O último nome abre a porta. -->
+
+</head>
+
+
+<body>
+
+
+<div class="caixa">
+
+
+<h1>FASE 4</h1>
+
+
+<p>
+Você chegou até aqui.
+</p>
+
+
+<p>
+Decifre o código.
+</p>
+
+
+<div class="codigo">
+
+COLOQUE_AQUI_SEU_LINK_CRIPTOGRAFADO
+
+</div>
+
+
+<p>
+O vídeo pergunta:
+
+</p>
+
+
+<h3>
+Qual é o meu nome no canal caótico?
+</h3>
+
+
+<input id="resposta" placeholder="Nome">
+
+
+<br>
+
+
+<button onclick="verificar()">
+CONFIRMAR
+</button>
+
+
+<div id="mensagem"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+function verificar(){
+
+
+let resposta =
+document.getElementById("resposta")
+.value
+.toLowerCase()
+.trim();
+
+
+
+if(resposta=="SEU_NOME_AQUI"){
+
+
+document.getElementById("mensagem").innerHTML=
+`
+...
+Verificando identidade...
+
+✓ Resposta correta.
+
+Abrindo recompensa...
+`;
+
+
+
+setTimeout(function(){
+
+window.location.href=
+"LINK_DO_SEU_VIDEO_NO_YOUTUBE";
+
+},3000);
+
+
+
+}else{
+
+
+document.getElementById("mensagem").innerHTML=
+"Acesso negado.";
+
+}
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
