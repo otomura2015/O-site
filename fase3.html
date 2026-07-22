@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+
+<title>FASE 3 - Onde estou?</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#000;
+    color:white;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.caixa{
+    text-align:center;
+    width:700px;
+}
+
+img{
+    width:180px;
+    height:120px;
+    object-fit:cover;
+    margin:10px;
+    border:1px solid white;
+}
+
+input{
+    padding:12px;
+    width:300px;
+    background:#111;
+    border:1px solid white;
+    color:white;
+    text-align:center;
+    font-size:18px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 40px;
+    background:black;
+    color:white;
+    border:1px solid white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+#mensagem{
+    margin-top:20px;
+    color:#00ff66;
+}
+
+</style>
+
+<!-- As imagens mostram mais do que parecem. -->
+
+</head>
+
+
+<body>
+
+
+<div class="caixa">
+
+
+<h1>FASE 3</h1>
+
+<p>
+Encontre o lugar.
+</p>
+
+<p>
+Estas imagens mostram pistas do mesmo local.
+</p>
+
+
+<div>
+
+<img src="imagem1.png">
+<img src="imagem2.png">
+<img src="imagem3.png">
+
+</div>
+
+
+<p>
+Quando descobrir, responda:
+</p>
+
+<h2>
+Qual é o nome da cidade?
+</h2>
+
+
+<input id="resposta" placeholder="Cidade">
+
+
+<br>
+
+
+<button onclick="verificar()">
+CONFIRMAR
+</button>
+
+
+<div id="mensagem"></div>
+
+
+</div>
+
+
+
+<script>
+
+function verificar(){
+
+let resposta =
+document.getElementById("resposta")
+.value
+.toLowerCase()
+.trim();
+
+
+if(resposta=="votorantim"){
+
+document.getElementById("mensagem").innerHTML=
+`
+...
+Local encontrado.
+
+✓ Resposta correta.
+
+Indo para a Fase 4...
+`;
+
+
+setTimeout(function(){
+
+window.location.href="fase4.html";
+
+},3000);
+
+
+}else{
+
+
+document.getElementById("mensagem").innerHTML=
+"Local incorreto.";
+
+}
+
+}
+
+</script>
+
+
+</body>
+
+</html>
