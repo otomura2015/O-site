@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ENTRY_001</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.caixa{
+    text-align:center;
+    width:500px;
+}
+
+input{
+    margin-top:20px;
+    width:300px;
+    padding:12px;
+    background:#111;
+    border:1px solid #555;
+    color:white;
+    font-size:18px;
+    text-align:center;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 35px;
+    background:#111;
+    color:white;
+    border:1px solid white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+#mensagem{
+    margin-top:20px;
+    color:#00ff66;
+    white-space:pre-line;
+}
+</style>
+
+<!-- Você já tem tudo o que precisa. -->
+</head>
+
+<body>
+
+<div class="caixa">
+
+<h1>ENTRY_001</h1>
+
+<p>Digite a chave.</p>
+
+<input id="senha" placeholder="Senha">
+
+<br>
+
+<button onclick="verificar()">ENTRAR</button>
+
+<div id="mensagem"></div>
+
+</div>
+
+<script>
+
+function verificar(){
+
+let senha = document
+.getElementById("senha")
+.value
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.trim();
+
+if(
+senha=="nao e esse" ||
+senha=="nao é esse" ||
+senha=="não e esse" ||
+senha=="não é esse"
+){
+
+document.getElementById("mensagem").innerHTML=
+`...
+Verificando...
+
+✓ Chave aceita.
+
+Bem-vindo à Fase 2.`;
+
+setTimeout(function(){
+
+window.location.href="fase2.html";
+
+},3500);
+
+}else{
+
+document.getElementById("mensagem").innerHTML=
+"Acesso negado.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
